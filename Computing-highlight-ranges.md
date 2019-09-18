@@ -7,7 +7,7 @@ This visualisation is available in methods and within blocks such as in the exam
 <p align="center">
 [[img/code-ex.png]]
 </p>
-.center[A figure caption.]
+.caption[A figure caption.]
 
 
 
