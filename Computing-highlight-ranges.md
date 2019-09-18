@@ -12,5 +12,6 @@ This works for assignments, message sends and within blocks (see example below).
 
 ## computing offsets
 test
+
 ## computing offsets with new block closures
 test
