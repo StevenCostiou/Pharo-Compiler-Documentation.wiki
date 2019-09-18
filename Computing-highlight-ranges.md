@@ -8,6 +8,7 @@ This visualisation is available in methods and within blocks such as in the exam
 
 <p align="center">
 [[img/code-ex.png]]
+
 A figure caption.
 </p>
 
