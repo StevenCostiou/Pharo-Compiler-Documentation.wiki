@@ -1,4 +1,4 @@
-# What is the bytecode to AST mapping?
+## What is the bytecode to AST mapping?
 
 <p align="justify">
 When executing code step by step in the debugger, the code going to be executed is highlighted so that we visually see where the execution is currently halted.
