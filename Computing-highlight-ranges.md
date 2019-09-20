@@ -32,14 +32,17 @@ Two mappings are stored by the intermediate representation (IR) of compiled code
 
 The IR -> bytecode mapping is a sequence of bytecode corresponding to the IR.
 For instance for the IR of a method, the sequence is the bytecode of the method.
+</p>
 
 <p align="center">
 [[img/compilation-chain.png]]
 </p>
+
 <p align="center">
 Mapping bytecode to AST: from source code parsing to bytecode generation.
+</p>
 
-
+<p align="justify">
 The first step is the parsing of the source code, which is transformed into an AST.
 Then every node of that tree is converted to an intermediate representation.
 At each IR generation, the source AST from which it was just generated is mapped to that IR.
