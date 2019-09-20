@@ -38,7 +38,7 @@ For instance for the IR of a method, the sequence is the bytecode of the method.
 </p>
 <p align="center">
 Mapping bytecode to AST: from source code parsing to bytecode generation.
-</p>
+
 
 The first step is the parsing of the source code, which is transformed into an AST.
 Then every node of that tree is converted to an intermediate representation.
