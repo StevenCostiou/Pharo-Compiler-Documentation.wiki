@@ -10,7 +10,7 @@ This visualisation is available in methods and within blocks such as in the exam
 [[img/code-ex.png]]
 </p>
 <p align="center">
-Stepping in a block: the next instruction that will execute is highlighted.
+Fig.1 - Stepping in a block: the next instruction that will execute is highlighted.
 </p>
 
 <p align="justify">
@@ -39,7 +39,7 @@ For instance for the IR of a method, the sequence is the bytecode of the method.
 </p>
 
 <p align="center">
-Mapping bytecode to AST: from source code parsing to bytecode generation.
+Fig.2 - Mapping bytecode to AST: from source code parsing to bytecode generation.
 </p>
 
 <p align="justify">
@@ -65,7 +65,7 @@ range
 many bc can be tied to one IR (the last one only is taken into account by erasing the previous one)
 
 
-
+%schema: get the source code range from bytecode at run time
 
 <p align="justify">
 
