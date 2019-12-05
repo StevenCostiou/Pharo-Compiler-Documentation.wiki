@@ -164,7 +164,7 @@ This time, an instruction will be found.
 Each instruction has a bytecode index. 
 This bytecode index is the delta between the bytecode offset of the first instruction in a compiled code and the instruction requesting its bytecode offset.
 
-The bytecode offset is computed by adding the index to the initial PC minus one (**why?**). 
+The bytecode offset is computed by adding the index to the initial PC minus one (**why - 1?**). 
 
 ```Smalltalk
 IRInstruction>>bytecodeOffset
