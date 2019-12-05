@@ -90,7 +90,14 @@ Therefore, an IR instruction only references the index of the last bytecode it g
 
 </p>
 
-## Accessing the mapping at run tim
+## Accessing the mapping at run time
+Tools need to know what is the node that corresponds to an executed bytecode. 
+This is the case for debuggers.
+
+
+```Smalltalk
+CompiledCode>>sourceNodeForPC: aPC
+```
 <p align="justify">
 
 </p>
