@@ -221,13 +221,14 @@ The jump instruction is interesting, as it shows a conditional instruction that 
 43  ->  pushTemp: #i      ->  RBTemporaryNode(i)
 44  ->  pushLiteral: 0    ->  RBLiteralValueNode(0)
 45  ->  send: #=          ->  RBMessageNode(i = 0)
-46  ->  if: true goto: 4 else: 3  ->  RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
+46  ->  if: true goto: 4
+                 else: 3  ->  RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
 48  ->  pushTemp: #i      ->  RBTemporaryNode(i)
 49  ->  pushLiteral: 1    ->  RBLiteralValueNode(1)
 50  ->  send: #-          ->  RBMessageNode(i - 1)
 51  ->  popIntoTemp: #i   ->  RBAssignmentNode(i := i - 1)
 52  ->  goto: 2           ->  RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
-54  ->  returnReceiver    ->  helperMethod12	| i |
+54  ->  returnReceiver    ->  helperMethod12  | i |
                                               i := 5.
                                               [ i = 0 ] whileFalse: [ i := i - 1 ]
 ```
