@@ -91,14 +91,20 @@ Therefore, an IR instruction only references the index of the last bytecode it g
 </p>
 
 ## Accessing the mapping at run time
+
+<p align="justify">
 Tools need to know what is the node that corresponds to an executed bytecode. 
 This is the case for debuggers.
 
+Tools endup calling the method `sourceNodeForPC:` that is defined as an interface for every compiled code (`CompiledMethod` and `CompiledBlock`) but that is actually implemented in the AST node representing the compiled code. Compiled methods will delegate this behavior to their method node and compiled blocks to their block node. In both case, the compiled code has to retrieve that node.
+
+Let us have a look to the implementation in `RBMethodNode`:
 
 ```Smalltalk
-CompiledCode>>sourceNodeForPC: aPC
+RBMethodNode>>sourceNodeForPC: anInteger
+	^(self ir instructionForPC: anInteger) sourceNode
 ```
-<p align="justify">
+
 
 </p>
 
