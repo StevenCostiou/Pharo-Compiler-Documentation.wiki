@@ -215,21 +215,20 @@ The jump instruction is interesting, as it shows a conditional instruction that 
 *Fig.6 - Navigating the IR instructions sequences of the `sampleMethod` IR.*
 
 ```
-Bytecode offset:	41	->	pushLiteral: 5		->	RBLiteralValueNode(5)
-Bytecode offset:	42	->	popIntoTemp: #i		->	RBAssignmentNode(i := 5)
-Bytecode offset:	41	->	goto: 2						->	RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
-Bytecode offset:	43	->	pushTemp: #i			->	RBTemporaryNode(i)
-Bytecode offset:	44	->	pushLiteral: 0		->	RBLiteralValueNode(0)
-Bytecode offset:	45	->	send: #=					->	RBMessageNode(i = 0)
-Bytecode offset:	46	->	if: true goto: 4
-															     else: 3	->	RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
-Bytecode offset:	48	->	pushTemp: #i			->	RBTemporaryNode(i)
-Bytecode offset:	49	->	pushLiteral: 1		->	RBLiteralValueNode(1)
-Bytecode offset:	50	->	send: #-					->	RBMessageNode(i - 1)
-Bytecode offset:	51	->	popIntoTemp: #i		->	RBAssignmentNode(i := i - 1)
-Bytecode offset:	52	->	goto: 2						->	RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
-Bytecode offset:	54	->	returnReceiver		->	helperMethod12	| i |
-																																i := 5.
-																																[ i = 0 ] whileFalse: [ i := i - 1 ]
+41  ->  pushLiteral: 5    ->  RBLiteralValueNode(5)
+42  ->  popIntoTemp: #i   ->  RBAssignmentNode(i := 5)
+41  ->  goto: 2	          ->  RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
+43  ->  pushTemp: #i      ->  RBTemporaryNode(i)
+44  ->  pushLiteral: 0    ->  RBLiteralValueNode(0)
+45  ->  send: #=          ->  RBMessageNode(i = 0)
+46  ->  if: true goto: 4 else: 3  ->  RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
+48  ->  pushTemp: #i      ->  RBTemporaryNode(i)
+49  ->  pushLiteral: 1    ->  RBLiteralValueNode(1)
+50  ->  send: #-          ->  RBMessageNode(i - 1)
+51  ->  popIntoTemp: #i   ->  RBAssignmentNode(i := i - 1)
+52  ->  goto: 2           ->  RBMessageNode([ i = 0 ] whileFalse: [ i := i - 1 ])
+54  ->  returnReceiver    ->  helperMethod12	| i |
+                                              i := 5.
+                                              [ i = 0 ] whileFalse: [ i := i - 1 ]
 ```
 </p>
