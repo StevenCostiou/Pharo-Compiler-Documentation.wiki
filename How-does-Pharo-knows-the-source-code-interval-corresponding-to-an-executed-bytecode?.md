@@ -148,7 +148,7 @@ CompiledCode>>initialPC
 	^ (self numLiterals + 1) * Smalltalk wordSize + 1
 ```
 
-**The PC can be N bytes ahead of the current instruction* *
+**The PC can be N bytes ahead of the current instruction**
 
 
 
