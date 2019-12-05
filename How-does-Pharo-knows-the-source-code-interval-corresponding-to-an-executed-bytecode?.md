@@ -150,7 +150,8 @@ CompiledCode>>initialPC
 ```
 
 **There are holes in the offsets**
-Because multiple bytecode may refer to the same instruction, only the last computed offset is mapped.
+
+Because multiple bytecodes may refer to the same instruction, only the last computed offset is mapped.
 This means that a mapping can jump, *e.g.*, from 46 to 48 with nothing in between.
 In the internal representation, offsets 46 and 47 actually correspond to the same instruction (*i.e.* to the same node), but only 46 is mapped to an instruction.
 
@@ -159,6 +160,19 @@ Then as explained above, the PC is decremented and a new search is performed for
 This time, an instruction will be found.
 
 **How is computed the bytecode offset?**
+
+Each instruction has a bytecode index. 
+This bytecode index is the delta between the bytecode offset of the first instruction in a compiled code and the instruction requesting its bytecode offset.
+
+The bytecode offset is computed by adding the index to the initial PC minus one (**why?**). 
+
+```Smalltalk
+IRInstruction>>bytecodeOffset
+	| startpc |
+	startpc := self method compiledMethod initialPC.
+	self bytecodeIndex ifNil: [^startpc].
+	^self bytecodeIndex + startpc - 1.
+```
 
 ## Overview of an IR method's structure
 </p>
