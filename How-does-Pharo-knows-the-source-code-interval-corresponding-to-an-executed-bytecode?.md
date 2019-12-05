@@ -214,6 +214,10 @@ The jump instruction is interesting, as it shows a conditional instruction that 
 
 *Fig.6 - Navigating the IR instructions sequences of the `sampleMethod` IR.*
 
+The following table shows the actual mapping between the bytecode offsets, the IRs and the nodes.
+
+**Why is goto:2 offset 42?**
+
 ```
 41  ->  pushLiteral: 5    ->  RBLiteralValueNode(5)
 42  ->  popIntoTemp: #i   ->  RBAssignmentNode(i := 5)
