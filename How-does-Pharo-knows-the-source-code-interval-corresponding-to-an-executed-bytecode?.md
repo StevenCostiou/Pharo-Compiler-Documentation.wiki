@@ -133,6 +133,7 @@ But there are some subtleties.
 Because of that, we search the instruction by decrementing the PC. 
 We first enumerate all instructions and look for one with a bytecode offset equal to the PC.
 If there are none, then we decrement the PC by 1 and search again over all the instructions.
+
 If the decrementd PC ends up being lower than the initialPC, **i.e.** the bytecode offset of the first instruction of the method, then the instruction corresponding to the method is returned (the `IRMethod`instance).
 
 **A method's bytecode offset does not start at 0**
@@ -148,11 +149,17 @@ CompiledCode>>initialPC
 	^ (self numLiterals + 1) * Smalltalk wordSize + 1
 ```
 
-**The PC can be N bytes ahead of the current instruction**
+**There are holes in the offsets**
+Because multiple bytecode may refer to the same instruction, only the last computed offset is mapped.
+This means that a mapping can jump, *e.g.*, from 46 to 48 with nothing in between.
+In the internal representation, offsets 46 and 47 actually correspond to the same instruction (*i.e.* to the same node), but only 46 is mapped to an instruction.
 
+So, if we request the instruction for a program counter of 47, enumerating all instructions will give no result.
+Then as explained above, the PC is decremented and a new search is performed for offset 46.
+This time, an instruction will be found.
 
+**How is computed the bytecode offset?**
 
-The pc can be greater
-how is computed the bytecode offset?
+## Overview of an IR method's structure
 </p>
 
