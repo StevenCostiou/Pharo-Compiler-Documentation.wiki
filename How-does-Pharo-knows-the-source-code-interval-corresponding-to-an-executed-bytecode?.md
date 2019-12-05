@@ -93,7 +93,7 @@ Therefore, an IR instruction only references the index of the last bytecode it g
 ## Accessing the mapping at run time
 
 <p align="justify">
-Tools need to know what is the node that corresponds to an executed bytecode. 
+Tools need to know what is the node that corresponds to an executed bytecode.
 This is the case for debuggers.
 
 Tools endup calling the method `sourceNodeForPC:` that is defined as an interface for every compiled code (`CompiledMethod` and `CompiledBlock`) but that is actually implemented in the AST node representing the compiled code. Compiled methods will delegate this behavior to their method node and compiled blocks to their block node. In both case, the compiled code has to retrieve that node.
@@ -111,14 +111,14 @@ The implementation is shown below:
 ```Smalltalk
 IRMethod>>instructionForPC: aPC
 	| initialPC pc |
-	"generates the compiledMethod and optimize the ir. 
-	Removes the side-effect of optimizing the IR while looking for instruction, 
+	"generates the compiledMethod and optimize the ir.
+	Removes the side-effect of optimizing the IR while looking for instruction,
 	which results in incorrect found instruction"
 	initialPC := self compiledMethod initialPC.
 	"For a given PC, the actual instruction may start N bytes ahead."
 	pc := aPC.
-	[ pc >= initialPC ] whileTrue: [ 
-		(self firstInstructionMatching: [:ir | ir bytecodeOffset = pc ]) 
+	[ pc >= initialPC ] whileTrue: [
+		(self firstInstructionMatching: [:ir | ir bytecodeOffset = pc ])
 				ifNotNil: [:it |^it].
 		pc := pc - 1 ].
 	^self "if we not found anything then this method is our target instruction"
@@ -130,7 +130,7 @@ But there are some subtleties.
 
 **The PC can be N bytes ahead of the current instruction** (why?)
 
-Because of that, we search the instruction by decrementing the PC. 
+Because of that, we search the instruction by decrementing the PC.
 We first enumerate all instructions and look for one with a bytecode offset equal to the PC.
 If there are none, then we decrement the PC by 1 and search again over all the instructions.
 
@@ -161,10 +161,10 @@ This time, an instruction will be found.
 
 **How is computed the bytecode offset?**
 
-Each instruction has a bytecode index. 
+Each instruction has a bytecode index.
 This bytecode index is the delta between the bytecode offset of the first instruction in a compiled code and the instruction requesting its bytecode offset.
 
-The bytecode offset is computed by adding the index to the initial PC minus one (**why - 1?**). 
+The bytecode offset is computed by adding the index to the initial PC minus one (**why - 1?**).
 
 ```Smalltalk
 IRInstruction>>bytecodeOffset
@@ -175,14 +175,30 @@ IRInstruction>>bytecodeOffset
 ```
 
 ## Overview of an IR method's structure
+To give a general view of an IR method's structure, let us take a sample method that does nothing special.
+
+```Smalltalk
+sampleMethod
+	| i |
+	i := 5.
+	[ i=0 ] whileFalse: [ i := i - 1 ].
+```
+
+In Figure 5, we see a list of 4 IR sequences on the far left of the picture.
+This is the start sequence of the `sampleMethod` IR (*i.e.*, an `IRMethod`).
+
+If we select the first sequence (A), we see the corresponding `IRSequence` instance:
+it has a number that is an integer representing its order in the sequence, and a sequence of IR instructions (B).
 
 
 <p align="center">
 [[img/IRMethod-structure-overview-1.png]]
 </p>
+*Fig.5 - The first sequence of instructions of the `sampleMethod` IR.*
 
 <p align="center">
 [[img/IRMethod-structure-overview-2.png]]
 </p>
-</p>
+*Fig.6 - Navigating the IR instructions sequences of the `sampleMethod` IR.*
 
+</p>
