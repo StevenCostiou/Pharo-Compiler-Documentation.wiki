@@ -124,17 +124,19 @@ IRMethod>>instructionForPC: aPC
 	^self "if we not found anything then this method is our target instruction"
 ```
 
-*Long story short:* the instruction corresponding to the given PC is retrieved by enumerating all instructions and returning the first whose bytecode offset equals the PC.
+**Long story short:** the instruction corresponding to the given PC is retrieved by enumerating all instructions and returning the first whose bytecode offset equals the PC.
 
 But there are some subtleties.
 
-*The PC can be N bytes ahead of the current instruction* (why?)
+**The PC can be N bytes ahead of the current instruction** (why?)
+
 Because of that, we search the instruction by decrementing the PC. 
 We first enumerate all instructions and look for one with a bytecode offset equal to the PC.
 If there are none, then we decrement the PC by 1 and search again over all the instructions.
 If the decrementd PC ends up being lower than the initialPC, **i.e.** the bytecode offset of the first instruction of the method, then the instruction corresponding to the method is returned (the `IRMethod`instance).
 
-*A method's bytecode offset does not start at 0* 
+**A method's bytecode offset does not start at 0**
+
 A method starts at `initialPC`, that is never 0.
 It is computed in the compiled code object associated to the IR requesting the initial PC.
 As shown below, the value of the first PC of a method is the size in bytes of its literals.
@@ -146,7 +148,7 @@ CompiledCode>>initialPC
 	^ (self numLiterals + 1) * Smalltalk wordSize + 1
 ```
 
-*The PC can be N bytes ahead of the current instruction* 
+**The PC can be N bytes ahead of the current instruction* *
 
 
 
