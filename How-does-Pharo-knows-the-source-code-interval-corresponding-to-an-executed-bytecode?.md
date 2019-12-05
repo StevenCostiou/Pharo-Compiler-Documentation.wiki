@@ -190,15 +190,30 @@ This is the start sequence of the `sampleMethod` IR (*i.e.*, an `IRMethod`).
 If we select the first sequence (A), we see the corresponding `IRSequence` instance:
 it has a number that is an integer representing its order in the sequence, and a sequence of IR instructions (B).
 
+These instructions corresponds to the first statement the `sampleMethod`, plus an additional `goto:` instruction.
 
 <p align="center">
 [[img/IRMethod-structure-overview-1.png]]
 </p>
+
 *Fig.5 - The first sequence of instructions of the `sampleMethod` IR.*
+
+Let us explore these instructions.
+Figure 6 (A) shows the first IR instruction (`pushLiteral: 5`).
+We see its source node, that is the assignment in the code of `sampleMethod`, and its bytecode index used to compute the bytecode offset of the instruction.
+
+Figure 6 (B) shows the `goto: 2` instruction.
+This is a jump to the second sequence of the IRMethod instance, that we see in (C).
+These instructions represent the conditional in the while block of the second statement of `sampleMethod`.
+
+The jump instruction is interesting, as it shows a conditional instruction that will jump either to the sequence of instructions that represents the body of the loop (the third sequence) or to the sequence of instructions which represents the next statement (the fourth sequence).
 
 <p align="center">
 [[img/IRMethod-structure-overview-2.png]]
 </p>
+
 *Fig.6 - Navigating the IR instructions sequences of the `sampleMethod` IR.*
 
+
+the mapping
 </p>
