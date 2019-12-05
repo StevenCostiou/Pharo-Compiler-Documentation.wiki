@@ -175,5 +175,14 @@ IRInstruction>>bytecodeOffset
 ```
 
 ## Overview of an IR method's structure
+
+
+<p align="center">
+[[img/IRMethod-structure-overview-1.png]]
+</p>
+
+<p align="center">
+[[img/IRMethod-structure-overview-2.png]]
+</p>
 </p>
 
